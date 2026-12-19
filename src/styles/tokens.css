@@ -1,0 +1,47 @@
+:root {
+  --bg: #0c0e13;
+  --ink: #f3ead8;
+  --ink-2: rgba(243, 234, 216, 0.74);
+  --line: rgba(243, 234, 216, 0.28);
+  --gold: #c9a86a;
+  --on-gold: #1a1408;
+  --switch-off: rgba(243, 234, 216, 0.18);
+  --overlay: linear-gradient(270deg, rgba(8, 10, 14, 0.25), rgba(8, 10, 14, 0.6) 40%, rgba(8, 10, 14, 0.72));
+  --text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+  --scrim: rgba(8, 10, 14, 0.85);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-card: 20px;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.16), 0 8px 24px rgba(0, 0, 0, 0.14), 0 24px 60px rgba(0, 0, 0, 0.1);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.16), 0 12px 30px rgba(0, 0, 0, 0.18), 0 28px 70px rgba(0, 0, 0, 0.12);
+  --grain-opacity: 0.05;
+  --f-title: 'Instrument Serif', Georgia, serif;
+  --f-ui: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-logo: 'Great Vibes', cursive;
+  --f-sign: 'Mrs Saint Delafield', cursive;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f4eee2;
+  --ink: #1c1710;
+  --ink-2: rgba(28, 23, 16, 0.72);
+  --line: rgba(28, 23, 16, 0.25);
+  --gold: #9a7432;
+  --on-gold: #fffaf0;
+  --switch-off: rgba(28, 23, 16, 0.18);
+  --overlay: rgba(244, 238, 226, 0.86);
+  --text-shadow: 0 1px 10px rgba(244, 238, 226, 0.6);
+  --scrim: rgba(244, 238, 226, 0.88);
+  --shadow-card: 0 1px 2px rgba(28, 23, 16, 0.08), 0 8px 24px rgba(28, 23, 16, 0.07), 0 24px 60px rgba(28, 23, 16, 0.05);
+  --shadow-lift: 0 2px 4px rgba(28, 23, 16, 0.09), 0 12px 30px rgba(28, 23, 16, 0.08), 0 28px 70px rgba(28, 23, 16, 0.06);
+  --grain-opacity: 0.035;
+  color-scheme: light;
+}

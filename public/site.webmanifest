@@ -1,0 +1,13 @@
+{
+  "name": "cioThe_Chef",
+  "short_name": "cioThe_Chef",
+  "description": "A tasting-menu experience in Lomé.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c0e13",
+  "theme_color": "#0c0e13",
+  "lang": "en",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
