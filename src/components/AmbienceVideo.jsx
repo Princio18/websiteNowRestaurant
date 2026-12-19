@@ -69,7 +69,6 @@ export function AmbienceVideo() {
           poster="/images/ambience-poster.jpg"
           onError={() => setFailed(true)}
         >
-          <source src="/videos/ambience.webm" type="video/webm" />
           <source src="/videos/ambience.mp4" type="video/mp4" />
         </video>
       )}

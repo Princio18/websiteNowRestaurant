@@ -1,21 +1,20 @@
 Ambience video
 ==============
 
-Expected files:
+Included default:
+  ambience.mp4    (H.264 / MP4, 1280x720, silent, ~1.9 MB)
 
-  ambience.webm   (VP9 / WebM)
-  ambience.mp4    (H.264 / MP4, fallback)
+Source and licence: see CREDITS.txt. The player is muted and only plays when
+visible, and respects reduced-motion and save-data preferences. The poster is
+public/images/ambience-poster.jpg (Unsplash).
 
-Requirements:
-  - Silent: no audio track. The player is always muted and never autoplays sound.
-  - Duration: 10–15 seconds, loopable.
-  - Max size: about 4 MB per file (keep both combined close to that budget).
-  - Suggested resolution: 1280x720; no need for 4K.
+If you replace the clip:
+  - Keep it silent and 10-15 seconds, loopable (the default is 6 seconds).
+  - 1280x720 is enough; keep the file around 2-4 MB.
+  - Convert with ffmpeg if needed:
+      ffmpeg -i source.mp4 -t 15 -an -vf "scale=1280:-2" \
+        -c:v libx264 -preset slow -crf 28 -movflags +faststart ambience.mp4
 
-Compress with ffmpeg (two passes from one source clip):
-
-  ffmpeg -i source.mp4 -t 15 -an -vf "scale=1280:-2" -c:v libvpx-vp9 -b:v 0 -crf 34 -row-mt 1 ambience.webm
-  ffmpeg -i source.mp4 -t 15 -an -vf "scale=1280:-2" -c:v libx264 -preset slow -crf 28 -movflags +faststart ambience.mp4
-
-If the files are missing, the page falls back to ambience-poster.jpg (from
-public/images/) and then to a gradient; no error is shown to the guest.
+If the file is missing, the page falls back to ambience-poster.jpg and then to
+a gradient; no error is shown to the guest. Do not add a .webm source unless
+you also add that file, otherwise the browser logs a 404.

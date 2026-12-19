@@ -7,10 +7,11 @@ npm run dev        # http://localhost:5173
 npm run build      # production build in dist/
 ```
 
-## Images to put in /public (not included in the zip)
+## Images and video in /public
 - `background.jpg`            : your page background
 - `table_with_food_4K.png`    : the 3840x3840 table with the 6 dishes (fallback image)
 `table_with_food_2400.webp` (included) is what browsers load first, to keep the page fast.
+- The Room page now ships with Unsplash room photos (`public/images/room-1.jpg` … `room-8.jpg`), an Unsplash video poster (`public/images/ambience-poster.jpg`), and a silent Pexels MP4 loop (`public/videos/ambience.mp4`). See `public/images/CREDITS.txt` and `public/videos/CREDITS.txt`.
 
 ## Where things are
 - `src/data/courses.js`  : the 6 courses (EN/FR texts, price, chef, wine, 4 options). Chefs, wines, prices and options are PLACEHOLDERS (see the TODO at the top).

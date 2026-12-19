@@ -1,0 +1,15 @@
+The Room default photos are from Unsplash (https://unsplash.com/license).
+
+room-1.jpg / ambience-poster.jpg:
+  https://images.unsplash.com/photo-1517248135467-4c7edcad34c4
+  https://images.unsplash.com/photo-1559339352-11d035aa65de (poster)
+room-2.jpg: https://images.unsplash.com/photo-1414235077428-338989a2e8c0
+room-3.jpg: https://images.unsplash.com/photo-1559339352-11d035aa65de
+room-4.jpg: https://images.unsplash.com/photo-1552566626-52f8b828add9
+room-5.jpg: https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c
+room-6.jpg: https://images.unsplash.com/photo-1514933651103-005eec06c04b
+room-7.jpg: https://images.unsplash.com/photo-1544148103-0773bf10d330
+room-8.jpg: https://images.unsplash.com/photo-1555396273-367ea4eb4db5
+
+Images were resized to 1200x800 JPG (poster 1600x900 JPG). Attribution is not
+required by the Unsplash License; credits are provided for provenance.
