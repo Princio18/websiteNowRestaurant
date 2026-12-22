@@ -12,6 +12,8 @@ npm run build      # production build in dist/
 - `table_with_food_4K.png`    : the 3840x3840 table with the 6 dishes (fallback image)
 `table_with_food_2400.webp` (included) is what browsers load first, to keep the page fast.
 - The Room page now ships with Unsplash room photos (`public/images/room-1.jpg` … `room-8.jpg`), an Unsplash video poster (`public/images/ambience-poster.jpg`), and a silent Pexels MP4 loop (`public/videos/ambience.mp4`). See `public/images/CREDITS.txt` and `public/videos/CREDITS.txt`.
+- The Menu page now ships with 18 representative dish photos in `public/images/dishes/<id>.jpg` (1200x800 JPEG), sourced from Unsplash and Pexels. See `public/images/CREDITS.txt`. Replace them with the restaurant's real dish photography when available.
+- The About page now ships with three story/chef photos (`public/images/about-chef.jpg`, `about-kitchen.jpg`, `about-chef-portrait.jpg`) and six square social tiles (`public/images/social/1.jpg` … `6.jpg`), sourced from Unsplash. See `public/images/CREDITS.txt`.
 
 ## Where things are
 - `src/data/courses.js`  : the 6 courses (EN/FR texts, price, chef, wine, 4 options). Chefs, wines, prices and options are PLACEHOLDERS (see the TODO at the top).
