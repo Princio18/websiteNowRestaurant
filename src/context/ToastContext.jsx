@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { useI18n } from '../i18n/I18nContext';
+import { useAudio } from '../hooks/useAudio';
 
 const ToastContext = createContext(null);
 
@@ -40,6 +41,20 @@ export function DetailProvider({ children }) {
 export function useDetail() {
   const v = useContext(DetailContext);
   if (!v) throw new Error('useDetail must be used inside <DetailProvider>');
+  return v;
+}
+
+const AudioContext = createContext(null);
+
+/** Exposes the single audio controller ({ playing, blocked, toggle }) via context. */
+export function AudioProvider({ children }) {
+  const audio = useAudio();
+  return <AudioContext.Provider value={audio}>{children}</AudioContext.Provider>;
+}
+
+export function useAudioContext() {
+  const v = useContext(AudioContext);
+  if (!v) throw new Error('useAudioContext must be used inside <AudioProvider>');
   return v;
 }
 

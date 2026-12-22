@@ -30,20 +30,27 @@ export function Home() {
   const [ready, setReady] = useState(false);
 
   const tt = useTurntable({ theta0, locked: detail, reducedMotion: reduced });
-  const { start, goTo, next } = tt;
+  const { start, goTo, next, hold, release } = tt;
 
   const onReady = useCallback(() => { setReady(true); start(); }, [start]);
 
+  const closeDetail = useCallback(() => {
+    setDetail(false);
+    release('detail');
+    release('focus');
+  }, [setDetail, release]);
+
   const openDish = useCallback((i) => {
     if (detail) return;
+    hold('detail'); // freeze auto rotation while the dish settles into the active slot
     goTo(i, () => setDetail(true));
-  }, [detail, goTo]);
+  }, [detail, goTo, hold, setDetail]);
 
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') setDetail(false); };
+    const onKey = (e) => { if (e.key === 'Escape') closeDetail(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [closeDetail]);
 
   const book = useCallback(() => showToast('toast.book'), [showToast]);
 
@@ -67,6 +74,8 @@ export function Home() {
         ready={ready}
         onReady={onReady}
         onSelect={openDish}
+        hold={tt.hold}
+        release={tt.release}
       />
 
       {detail ? (
@@ -75,7 +84,7 @@ export function Home() {
           wine={wine}
           picks={picks[course.id] || {}}
           onPick={setPick}
-          onBack={() => setDetail(false)}
+          onBack={closeDetail}
         />
       ) : (
         <CourseInfo index={tt.index} wine={wine} onWine={setWine} onNext={next} onBook={book} />

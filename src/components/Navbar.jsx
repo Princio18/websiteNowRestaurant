@@ -1,12 +1,14 @@
-import { useState } from 'react';
-import { NavLink, Link, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
 
 export function Navbar({ theme, onToggleTheme }) {
   const { t, lang, setLang } = useI18n();
+  const location = useLocation();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const links = [
     ['nav.about', '/about'],
     ['nav.menu', '/menu'],
@@ -15,8 +17,17 @@ export function Navbar({ theme, onToggleTheme }) {
   ];
   const close = () => setOpen(false);
 
+  // Solid black navbar once the user scrolls a routed page (About, Menu, The Room, Contact, ...).
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  useEffect(() => { setScrolled(window.scrollY > 4); }, [location.pathname]);
+
   return (
-    <header className="nav">
+    <header className={`nav${scrolled ? ' nav--solid' : ''}`}>
       <Link className="logo" to="/" onClick={close} aria-label={t('nav.logo')}>{t('nav.logo')}</Link>
 
       <nav className="nav-right" aria-label={t('nav.main')}>

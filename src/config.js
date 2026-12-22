@@ -26,6 +26,17 @@ export const DRAG_THRESHOLD = 5;          // px before a press becomes a drag
 export const FLING_S = 0.25;              // s of velocity projected on release
 export const FLING_WINDOW_MS = 80;
 
+// Automatic rotation (home table only)
+export const AUTO_INTERVAL_MS = 5000;
+export const AUTO_TAU = 0.45;              // s, softer glide than manual TAU
+export const AUTO_SETTLE_MS = 1800;
+
+// Background music
+export const AUDIO_SRC = '/indila.mp3';
+export const AUDIO_VOLUME = 0.6;
+export const AUDIO_FADE_IN_MS = 1800;
+export const AUDIO_FADE_OUT_MS = 700;
+
 // Detail view
 export const ZOOM = 1.4;
 export const ZOOM_MS = 900;
